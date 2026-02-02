@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thelma's Photo Studio | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        [x-cloak] { display: none !important; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #FFF5F7; 
+            color: #4A3E3E; 
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FFF5F7; }
+        ::-webkit-scrollbar-thumb { background: #FBCFE8; border-radius: 10px; }
+
+        /* Animation State for appearing images */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body x-data="{ 
+    page: 'gallery', 
+    openModal: false, 
+    modalImg: '' 
+}" @keydown.escape="openModal = false">
+
+    <div x-show="openModal" 
+         x-cloak
+         x-transition.opacity.duration.300ms
+         class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-10"
+         @click="openModal = false">
+        
+        <button class="absolute top-5 right-5 text-white text-4xl font-light hover:text-pink-400 transition-colors">&times;</button>
+        
+        <img :src="modalImg" 
+             class="max-w-full max-h-full shadow-2xl rounded-sm object-contain"
+             @click.stop>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 bg-white/60 backdrop-blur-md border-b border-pink-100 px-8 py-5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="serif text-2xl font-bold tracking-tight text-pink-600 cursor-pointer" @click="page = 'gallery'">
+                Thelma<span class="font-light italic text-pink-400 text-lg"> Photo Studio</span>
+            </div>
+            
+            <div class="flex gap-6 text-[11px] font-semibold uppercase tracking-widest">
+                <button @click="page = 'gallery'" :class="page === 'gallery' ? 'text-pink-600 border-b border-pink-600' : 'text-stone-400 hover:text-pink-400'" class="pb-1 transition-all">Gallery</button>
+                <button @click="page = 'about'" :class="page === 'about' ? 'text-pink-600 border-b border-pink-600' : 'text-stone-400 hover:text-pink-400'" class="pb-1 transition-all">About</button>
+                <button @click="page = 'contact'" :class="page === 'contact' ? 'text-pink-600 border-b border-pink-600' : 'text-stone-400 hover:text-pink-400'" class="pb-1 transition-all">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-12 text-center px-6">
+        <h2 class="text-pink-300 uppercase tracking-[0.4em] text-[10px] font-bold mb-3">Capturing Love & Light</h2>
+        <h1 class="serif text-5xl md:text-7xl text-stone-800">Thelma's Photo Studio</h1>
+    </header>
+
+    <main class="min-h-[80vh]">
+        
+        <div x-show="page === 'gallery'" x-transition.opacity.duration.500ms class="px-6 max-w-6xl mx-auto mb-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                     @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824609/pbgm41khfeezdtesykkh.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824609/pbgm41khfeezdtesykkh.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-pink-100/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+
+                <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                     @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824608/jojpsv2rkfyyfnnvsou7.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824608/jojpsv2rkfyyfnnvsou7.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+
+                <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                     @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824609/dtetgtcmi3c49jzyv8cs.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824609/dtetgtcmi3c49jzyv8cs.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+
+                <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                     @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824913/vyfbtexuticcq7h7xvtg.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824913/vyfbtexuticcq7h7xvtg.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+
+                <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                     @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824913/bkynou36funptfgowdfr.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824913/bkynou36funptfgowdfr.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+
+                <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                     @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824913/kvj9caqupve9apvqekw4.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824913/kvj9caqupve9apvqekw4.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+
+                 <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                      @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824608/maq4n7dpjprpmlgtp2vg.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824608/maq4n7dpjprpmlgtp2vg.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+
+                <div class="reveal relative overflow-hidden bg-white p-2 shadow-sm aspect-[4/5] group cursor-zoom-in"
+                     @click="modalImg = 'https://res.cloudinary.com/drmxokidg/image/upload/v1769824912/msqbajdzi9qwulcxxz3q.jpg'; openModal = true">
+                    <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824912/msqbajdzi9qwulcxxz3q.jpg" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+        </div>
+
+        <div x-show="page === 'about'" x-cloak x-transition.opacity class="px-6 max-w-4xl mx-auto py-16 text-center">
+            <div class="w-48 h-48 mx-auto mb-10 rounded-full overflow-hidden border-4 border-white shadow-lg">
+                <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1769824609/pbgm41khfeezdtesykkh.jpg" class="w-full h-full object-cover" alt="Thelma Profile">
+            </div>
+            <h2 class="serif text-4xl mb-6 text-pink-700">Hi, I'm Thelma</h2>
+            <p class="text-stone-500 leading-relaxed text-lg italic serif">
+                "Photography is the beauty of life, captured." 
+            </p>
+            <p class="mt-6 text-stone-600 max-w-2xl mx-auto leading-loose">
+                Specializing in dreamy portraits and soft-aesthetic lifestyle photography. I believe in myself, in kindness, harmony, focus and in capturing the moments that make your heart flutter. My studio is a space where you can feel confident and beautiful.
+            </p>
+        </div>
+
+        <div x-show="page === 'contact'" x-cloak x-transition.opacity class="px-6 max-w-xl mx-auto py-16">
+            <div class="bg-white p-10 shadow-xl shadow-pink-100/50 rounded-2xl border border-pink-50">
+                <h2 class="serif text-3xl mb-8 text-center text-pink-700">Let's Connect</h2>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full bg-pink-50/50 border-0 p-4 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all">
+                    <input type="email" placeholder="Email Address" class="w-full bg-pink-50/50 border-0 p-4 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all">
+                    <textarea rows="4" placeholder="Your Dream Shoot..." class="w-full bg-pink-50/50 border-0 p-4 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all"></textarea>
+                    <button type="button" class="w-full bg-pink-500 text-white py-4 rounded-xl font-bold uppercase tracking-widest shadow-lg shadow-pink-200 hover:bg-pink-600 transition-all active:scale-95">
+                        Send Love
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-[#2D2424] text-white mt-20">
+        <div class="max-w-6xl mx-auto px-8 py-16">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="text-center md:text-left">
+                    <h3 class="serif text-2xl font-bold text-pink-300">Thelma's Studio</h3>
+                    <p class="text-stone-400 text-sm mt-2 max-w-xs">Creating timeless visual stories with a touch of rose and a lot of heart.</p>
+                </div>
+
+                <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-pink-200">
+                    <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="https://www.snapchat.com/add/sheislollycandy" target="_blank" class="hover:text-white transition-colors">Snapchat</a>
+                    <a href="https://wa.me/+233533647079" target="_blank" class="hover:text-white transition-colors">Whatsapp</a>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <p class="text-xs text-pink-100 font-semibold uppercase">Based in Accra</p>
+                    <p class="text-[10px] text-stone-400 mt-1 uppercase tracking-widest">Inquiries: hello@thelma.com</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <div class="h-px w-full bg-stone-700 mb-8"></div>
+                <p class="text-[9px] text-stone-500 uppercase tracking-[0.4em] font-bold">&copy; 2026 Thelma's Photo Studio / Built by..RYDER OG😎</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        function initAnimations() {
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('load', initAnimations);
+        
+        window.addEventListener('click', () => {
+            setTimeout(initAnimations, 100);
+        });
+    </script>
+</body>
+</html>
